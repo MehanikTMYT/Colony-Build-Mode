@@ -128,6 +128,26 @@ Server-side authoritative checks (unchanged places, all reconfirmed):
 4. World save/reload + re-login persistence sanity (abilities reset).
 5. Negative tests: non-owner tries supply/huts → refused; disabled configs → refused; forged builder position → warn log.
 
+### QA executed on dedicated server (NL, `runServer`, RCON on 127.0.0.1:25578)
+
+Executed runs: `run` #1 (no RCON, plain run), `run2`/`run3`/`run4` (RCON, `server.properties` with
+`online-mode=false`, `rcon.password=cbmqatest`, `rcon.port=25578`, `level-type=minecraft:normal`
+— the flat preset caused a cosmetic `No key layers in MapLike[{}]` error, fixed by switching to
+`normal`; no gameplay relevance).
+
+| Check | Result |
+|---|---|
+| Mod loads through FML on NeoForge 26.1.2.122, Java 25 | PASS (`Colony Build Mode initialized`, run1–run4) |
+| Mixin config does not break server load (client-only mixin skipped) | PASS |
+| Server config generation | PASS — all four sections created with correct defaults (`colonybuildmode-server.toml`) |
+| `creativeSupply.enableCreativeSupply` default | PASS — file shows `enableCreativeSupply = false` |
+| `/colonyhut` visible in RCON/console | N/A by design — original 1.4.0 has the identical `requires(source -> source.isPlayer() && enableHutItems)` gate (verified against the decompiled original); the command is players-only, so console/RCON correctly answers "Unknown command or insufficient permissions" |
+| `/colonyhut` actually registered by `RegisterCommandsEvent` | PASS — proven with a QA-only temporary build (`isPlayer` dropped, reverted via `git checkout` right after): `help colonyhut` returned `/colonyhut <building>`, and `colonyhut builder` from console failed gracefully (returns 0, no exception, zero side effects) |
+| RCON stop, clean JVM shutdown, no leftover processes | PASS (run2, run4) |
+
+`/tmp/rcon.py` on NL now takes `RCON_PORT` from the environment (default 25575) so parallel
+agents' QA servers do not interfere with each other.
+
 ### Unverified in-game scenarios (to be completed in QA round)
 
 - Actual parcel-level flight across colony boundary corners (needs a client session).
@@ -135,6 +155,7 @@ Server-side authoritative checks (unchanged places, all reconfirmed):
 - Vanilla creative/spectator interplay when a creative member switches modes mid-flight.
 - Multi-colony edge (leaving one colony while entering another adjacent).
 - `requiredMineColoniesPermission` custom Action route with a non-standard action, e.g. `PLACE_BLOCKS`, against custom ranks (needs an in-game permission setup).
+- The `hutItems.enableHutItems=false` gate in `requires()` cannot be distinguished from an unregistered command from console/RCON (both are hidden); needs a client-session negative check (command absent from a player's `/help` and tab-complete).
 - Deeper GUI layout scaling (gui scale 3/4) visual verification.
 
 ## 8. Integration notes for Claude

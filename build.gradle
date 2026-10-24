@@ -60,4 +60,11 @@ dependencies {
 
     // @NotNull / @Nullable / @Nls annotations
     compileOnly 'com.intellij:annotations:+@jar'
+
+    // Runtime stack for ./gradlew runServer / runClient QA with our locally ported mods.
+    runtimeOnly files("$rootDir/../MineColonies/build/libs/minecolonies-${minecolonies_version}.jar")
+    runtimeOnly "com.ldtteam:blockui:${blockui_version}"
+    runtimeOnly "com.ldtteam:structurize:${structurize_version}"
+    runtimeOnly "com.ldtteam:domum-ornamentum:${domumornamentum_version}"
+    runtimeOnly "com.ldtteam:multipiston:${multipiston_version}"
 }
