@@ -1,0 +1,59 @@
+/*
+ * Minecolonies Build Mode - 26.1.2 port (a MineColonies 26.1.2 add-on).
+ *
+ * This add-on is not published to any maven; it consumes the locally ported
+ * MineColonies 26.1.2 build directly (proven pattern from port infra).
+ */
+
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.144'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = "${mod_id}-${minecraft_version}"
+}
+
+// Minecraft 26.1 ships Java 25 to players, so the mod targets Java 25.
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+neoForge {
+    version = neo_version
+
+    mods {
+        colonybuildmode {
+            sourceSet sourceSets.main
+        }
+    }
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+}
+
+repositories {
+    mavenLocal()
+}
+
+dependencies {
+    // Locally ported MineColonies 26.1.2 (built by OperaPublica's ng gradle; not in mavenLocal).
+    compileOnly files("$rootDir/../MineColonies/build/libs/minecolonies-${minecolonies_version}.jar")
+
+    // Supertype/resource projects required by the MineColonies API surface used here.
+    compileOnly "com.ldtteam:blockui:${blockui_version}"
+    compileOnly "com.ldtteam:structurize:${structurize_version}"
+    compileOnly "com.ldtteam:domum-ornamentum:${domumornamentum_version}"
+    compileOnly "com.ldtteam:multipiston:${multipiston_version}"
+
+    // @NotNull / @Nullable / @Nls annotations
+    compileOnly 'com.intellij:annotations:+@jar'
+}

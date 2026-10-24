@@ -1,0 +1,32 @@
+MIT License
+
+Copyright (c) creative zone (legostein7) — original Minecolonies Build Mode
+Modifications and porting for Minecraft 26.1.2 / NeoForge by the Compendium port team.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Note on provenance: no public source repository exists for the original mod
+(see SOURCE_PROVENANCE.md). The original author declared the MIT License on
+the Modrinth project page for the released artifact; this port therefore
+preserves the MIT license together with attribution. The binary metadata
+(neoforge.mods.toml) inside the original JAR stated "All Rights Reserved";
+because that contradicts the author's public MIT declaration, the discrepancy
+is documented and the author should be contacted to either publish the
+sources or correct the binary metadata before any further redistribution
+outside this workspace.

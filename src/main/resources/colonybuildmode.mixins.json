@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "de.creativezone.colonybuildmode.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "WindowBuilderResModuleMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

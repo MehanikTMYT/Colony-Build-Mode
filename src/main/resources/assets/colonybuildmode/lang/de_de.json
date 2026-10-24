@@ -1,0 +1,16 @@
+{
+  "message.colonybuildmode.flight_enabled": "Du befindest dich in deiner Kolonie. Der Kolonie-Flugmodus wurde aktiviert.",
+  "message.colonybuildmode.flight_disabled": "Du hast die Kolonie verlassen. Der Kolonie-Flugmodus wurde deaktiviert.",
+  "message.colonybuildmode.no_materials": "Du besitzt keine aktuell benötigten Baumaterialien.",
+  "message.colonybuildmode.materials_transferred": "%s benötigte Baumaterialien wurden an den Builder's Hut übertragen.",
+  "message.colonybuildmode.not_authorized": "Du bist für diesen Builder's Hut nicht berechtigt.",
+  "message.colonybuildmode.transfer_failed": "Die Baumaterialien konnten nicht übertragen werden. Siehe Serverprotokoll.",
+  "message.colonybuildmode.transfer_all": "Kolonie auffüllen",
+  "message.colonybuildmode.owner_only": "Nur der Besitzer dieser Kolonie darf benötigte Materialien erzeugen.",
+  "message.colonybuildmode.creative_materials_supplied": "%s benötigte Gegenstände wurden kreativ an Gebäude und Kolonisten geliefert.",
+  "message.colonybuildmode.nothing_to_supply": "Es gibt keine offenen lieferbaren Anforderungen oder die Zielinventare sind voll.",
+  "message.colonybuildmode.owner_only_hut": "Nur der Koloniebesitzer kann innerhalb seiner Kolonie Hüttenblöcke erhalten.",
+  "message.colonybuildmode.unknown_hut": "Unbekanntes MineColonies-Gebäude: %s. Nutze die Tab-Vervollständigung.",
+  "message.colonybuildmode.inventory_full": "Dein Inventar ist voll.",
+  "message.colonybuildmode.hut_received": "%s wurde deinem Inventar hinzugefügt. Platziere es normal, um einen Bauauftrag zu erstellen."
+}

@@ -1,0 +1,16 @@
+{
+  "message.colonybuildmode.flight_enabled": "You are inside your colony. Colony flight mode has been enabled.",
+  "message.colonybuildmode.flight_disabled": "You left the colony. Colony flight mode has been disabled.",
+  "message.colonybuildmode.no_materials": "You do not have any currently required building materials.",
+  "message.colonybuildmode.materials_transferred": "%s required building materials were transferred to the Builder's Hut.",
+  "message.colonybuildmode.not_authorized": "You are not authorized to use this Builder's Hut.",
+  "message.colonybuildmode.transfer_failed": "The building materials could not be transferred. See the server log.",
+  "message.colonybuildmode.transfer_all": "Supply colony",
+  "message.colonybuildmode.owner_only": "Only this colony's owner may generate required materials.",
+  "message.colonybuildmode.creative_materials_supplied": "%s required items were creatively supplied to buildings and colonists.",
+  "message.colonybuildmode.nothing_to_supply": "There are no open deliverable requests or the target inventories are full.",
+  "message.colonybuildmode.owner_only_hut": "Only the colony owner may obtain hut blocks while inside their colony.",
+  "message.colonybuildmode.unknown_hut": "Unknown MineColonies building: %s. Use tab completion.",
+  "message.colonybuildmode.inventory_full": "Your inventory is full.",
+  "message.colonybuildmode.hut_received": "%s was added to your inventory. Place it normally to create a build order."
+}

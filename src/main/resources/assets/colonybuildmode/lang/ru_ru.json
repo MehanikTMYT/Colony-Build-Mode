@@ -1,0 +1,16 @@
+{
+  "message.colonybuildmode.flight_enabled": "Вы находитесь в своей колонии. Режим полёта по колонии включён.",
+  "message.colonybuildmode.flight_disabled": "Вы покинули колонию. Режим полёта по колонии отключён.",
+  "message.colonybuildmode.no_materials": "У вас нет необходимых в настоящий момент строительных материалов.",
+  "message.colonybuildmode.materials_transferred": "%s требуемых строительных материалов передано в хижину строителя.",
+  "message.colonybuildmode.not_authorized": "Вы не можете пользоваться этой хижиной строителя.",
+  "message.colonybuildmode.transfer_failed": "Не удалось передать строительные материалы. Подробности в журнале сервера.",
+  "message.colonybuildmode.transfer_all": "Снабдить колонию",
+  "message.colonybuildmode.owner_only": "Только владелец этой колонии может создавать требуемые материалы.",
+  "message.colonybuildmode.creative_materials_supplied": "%s требуемых предметов выдано зданиям и колонистам.",
+  "message.colonybuildmode.nothing_to_supply": "Нет открытых запросов на доставку, либо целевые инвентари полны.",
+  "message.colonybuildmode.owner_only_hut": "Только владелец колонии может получать блоки хижин, находясь в своей колонии.",
+  "message.colonybuildmode.unknown_hut": "Неизвестное здание MineColonies: %s. Используйте Tab-автодополнение.",
+  "message.colonybuildmode.inventory_full": "Ваш инвентарь полон.",
+  "message.colonybuildmode.hut_received": "%s добавлено в ваш инвентарь. Установите его обычным образом, чтобы создать заказ на строительство."
+}

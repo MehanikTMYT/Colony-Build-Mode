@@ -1,0 +1,38 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="colonybuildmode"
+version="1.4.0-26.1.2.1"
+displayName="Colony Build Mode"
+authors="creative zone (legostein7)"
+description='''
+Adds a server-authoritative, survival-safe colony flight mode, convenient hut placement and
+an owner-only colony supply option to MineColonies. Port of the MIT-licensed
+Minecolonies Build Mode (Modrinth ln7ssyEp) to Minecraft 26.1.2 / NeoForge.
+'''
+
+[[mixins]]
+config="colonybuildmode.mixins.json"
+
+[[dependencies.colonybuildmode]]
+modId="neoforge"
+type="required"
+versionRange="[26.1.2.81,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.colonybuildmode]]
+modId="minecraft"
+type="required"
+versionRange="[26.1.2,26.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.colonybuildmode]]
+modId="minecolonies"
+type="required"
+versionRange="[1.1.1397-26.1.2,)"
+ordering="AFTER"
+side="BOTH"
