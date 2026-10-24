@@ -41,9 +41,11 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
@@ -219,7 +221,7 @@ public final class ColonyBuildModeNetwork {
             return result.copyWithCount(1);
         }
 
-        for (var itemHolder : BuiltInRegistries.ITEM.listElements()) {
+        for (Holder.Reference<Item> itemHolder : BuiltInRegistries.ITEM.listElements().toList()) {
             ItemStack candidate = new ItemStack(itemHolder.value());
             if (!candidate.isEmpty() && deliverable.matches(candidate)) {
                 return candidate.copyWithCount(1);

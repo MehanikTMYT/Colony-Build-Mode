@@ -7,32 +7,49 @@
  *   License: MIT (Modrinth project declaration).
  *
  * 26.1.2 differences from the original:
- *   - ServerPlayer#serverLevel() was folded away in Minecraft 26.1.2; the equivalent
- *     ServerPlayer#level() now returns ServerLevel directly.
- *   - net.neoforged.neoforge.event.tick.PlayerTickEvent.Post, LivingFallEvent,
- *     LivingDeathEvent, PlayerEvent.PlayerLoggedInEvent / PlayerLoggedOutEvent /
- *     PlayerChangedDimensionEvent kept their package/shape in NeoForge 26.1.2.81.
+ *   - ServerPlayer#serverLevel() was folded away; ServerPlayer#level() now returns
+ *     ServerLevel directly.
+ *   - NeoForge 26.1 deprecates direct writes to Abilities#mayfly and prescribes the
+ *     Creative-flight grant to be done through the NeoForgeMod#CREATIVE_FLIGHT
+ *     BooleanAttribute, reading availability through IPlayerExtension#mayFly().
+ *     This port follows that guidance:
+ *       * GRANT: transient AttributeModifier (ADD_VALUE +1) on NeoForgeMod.CREATIVE_FLIGHT.
+ *       * REVOKE: the same transient modifier is removed; because it is transient it
+ *         disappears on logout/dimension change by itself, matching the original's
+ *         reset-on-death/logout/dimension-change behavior.
+ *       * The abilities.flying flag is still reset on revoke (as the original did) so a
+ *         mid-air player immediately drops with a velocity clamp and fall protection.
+ *     Behavior parity notes: the double-jump start gate (LocalPlayer), the server's
+ *     ability auto-correction (ServerPlayer tick patch) and Player#causeFallDamage all
+ *     consult mayFly() in 26.1.2, so the attribute-only grant reproduces the original's
+ *     abilities.mayfly=true result without touching deprecated fields.
  *
  * Security/balance notes (unchanged behavior):
  *   - Grant/revoke is strictly server-side, driven by the authoritative colony boundary
  *     and colony permission checks every config interval.
- *   - Flight is revoked on logout, login, dimension change and death.
- *   - Revoke never touches creative/spectator abilities.
+ *   - Flight is revoked on leaving the colony, and additionally reset on login, logout,
+ *     dimension change and death.
+ *   - Creative/spectator players are never touched.
+ *   - The fall-protection grace window after leaving the colony is unchanged.
  */
 package de.creativezone.colonybuildmode.flight;
 
 import com.minecolonies.api.IMinecoloniesAPI;
 import com.minecolonies.api.colony.IColony;
 import de.creativezone.colonybuildmode.ColonyBuildModeConfig;
+import de.creativezone.colonybuildmode.ColonyBuildModeMod;
 import de.creativezone.colonybuildmode.permission.ColonyPermissionHelper;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Abilities;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerChangedDimensionEvent;
@@ -41,6 +58,9 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEve
 import net.neoforged.neoforge.event.tick.PlayerTickEvent.Post;
 
 public final class ColonyFlightHandler {
+    private static final Identifier COLONY_FLIGHT_MODIFIER_ID =
+            Identifier.fromNamespaceAndPath(ColonyBuildModeMod.MOD_ID, "colony_flight");
+
     private final Map<UUID, PlayerFlightState> states = new HashMap<>();
 
     @SubscribeEvent
@@ -71,10 +91,16 @@ public final class ColonyFlightHandler {
         boolean entering = !state.granted() || state.colonyId() != colonyId;
         state.setGranted(true);
         state.setColonyId(colonyId);
-        if (!player.getAbilities().mayfly) {
-            player.getAbilities().mayfly = true;
-            player.onUpdateAbilities();
+
+        AttributeInstance flight = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
+        if (flight != null) {
+            flight.addOrUpdateTransientModifier(
+                    new AttributeModifier(COLONY_FLIGHT_MODIFIER_ID, 1.0, AttributeModifier.Operation.ADD_VALUE));
         }
+        // Note: unlike the original there is no immediate abilities packet here: in 26.1.2
+        // the CREATIVE_FLIGHT attribute is syncable, the client double-jump gate uses
+        // IPlayerExtension#mayFly() and the abilities packet follows the actual flight
+        // state, exactly like vanilla creative flight behaves.
 
         if (entering && ColonyBuildModeConfig.SHOW_ENTER_MESSAGE.get()) {
             player.sendSystemMessage(Component.translatable("message.colonybuildmode.flight_enabled"));
@@ -83,13 +109,18 @@ public final class ColonyFlightHandler {
 
     private static void revoke(ServerPlayer player, PlayerFlightState state, boolean protectFall) {
         if (state.granted()) {
-            Abilities abilities = player.getAbilities();
+            var abilities = player.getAbilities();
             boolean wasFlying = abilities.flying;
             state.setGranted(false);
             state.setColonyId(-1);
+
+            AttributeInstance flight = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
+            if (flight != null) {
+                flight.removeModifier(COLONY_FLIGHT_MODIFIER_ID);
+            }
+
             if (!player.isCreative() && !player.isSpectator()) {
                 abilities.flying = false;
-                abilities.mayfly = false;
                 if (wasFlying) {
                     Vec3 velocity = player.getDeltaMovement();
                     player.setDeltaMovement(velocity.x, Math.min(velocity.y, -0.15), velocity.z);
@@ -152,10 +183,11 @@ public final class ColonyFlightHandler {
     private void reset(ServerPlayer player) {
         PlayerFlightState state = this.states.computeIfAbsent(player.getUUID(), id -> new PlayerFlightState());
         revoke(player, state, false);
+        // Belt-and-braces: if the player still reports flying without any flight permission
+        // (our modifier was already cleared), stop the flight state like the original did.
         if (!player.isCreative() && !player.isSpectator()
-                && (player.getAbilities().mayfly || player.getAbilities().flying)) {
+                && player.getAbilities().flying && !player.mayFly()) {
             player.getAbilities().flying = false;
-            player.getAbilities().mayfly = false;
             player.onUpdateAbilities();
         }
 

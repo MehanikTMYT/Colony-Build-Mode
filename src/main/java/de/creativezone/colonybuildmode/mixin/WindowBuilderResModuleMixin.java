@@ -25,10 +25,13 @@ package de.creativezone.colonybuildmode.mixin;
 
 import com.minecolonies.core.client.gui.modules.building.WindowBuilderResModule;
 import com.minecolonies.core.colony.buildings.moduleviews.BuildingResourcesModuleView;
+import com.ldtteam.blockui.controls.Button;
 import de.creativezone.colonybuildmode.ColonyBuildModeConfig;
 import de.creativezone.colonybuildmode.network.CreativeBuilderSupplyPayload;
+import java.util.function.Consumer;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -39,10 +42,17 @@ public abstract class WindowBuilderResModuleMixin {
     @Unique
     private BuildingResourcesModuleView colonybuildmode$resourcesView;
 
+    /**
+     * mirror of com.minecolonies.core.client.gui.AbstractWindowSkeleton#registerButton,
+     * which is public final in our MineColonies 26.1.2 port.
+     */
+    @Shadow
+    public abstract void registerButton(String id, Consumer<Button> action);
+
     @Inject(method = "<init>", at = @At("TAIL"))
     private void colonybuildmode$registerTransferAll(BuildingResourcesModuleView moduleView, CallbackInfo ci) {
         this.colonybuildmode$resourcesView = moduleView;
-        registerButton("resourceAddAll", this::colonybuildmode$transferAll);
+        registerButton("resourceAddAll", button -> colonybuildmode$transferAll());
     }
 
     @Unique

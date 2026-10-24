@@ -20,6 +20,10 @@ base {
 // Minecraft 26.1 ships Java 25 to players, so the mod targets Java 25.
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs << '-Xlint:deprecation'
+}
+
 neoForge {
     version = neo_version
 
