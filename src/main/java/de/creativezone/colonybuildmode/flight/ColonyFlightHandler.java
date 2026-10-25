@@ -119,7 +119,8 @@ public final class ColonyFlightHandler {
                 flight.removeModifier(COLONY_FLIGHT_MODIFIER_ID);
             }
 
-            if (!player.isCreative() && !player.isSpectator()) {
+            // Removing our grant must not revoke another mod's flight permission.
+            if (!player.isCreative() && !player.isSpectator() && !player.mayFly()) {
                 abilities.flying = false;
                 if (wasFlying) {
                     Vec3 velocity = player.getDeltaMovement();
@@ -130,7 +131,7 @@ public final class ColonyFlightHandler {
                 player.onUpdateAbilities();
             }
 
-            if (protectFall && wasFlying) {
+            if (protectFall && wasFlying && !player.mayFly()) {
                 state.protectUntil(player.level().getGameTime()
                         + ColonyBuildModeConfig.FALL_DAMAGE_PROTECTION_SECONDS.get() * 20L);
             }

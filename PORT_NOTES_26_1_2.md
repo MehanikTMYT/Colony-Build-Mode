@@ -163,3 +163,8 @@ agents' QA servers do not interfere with each other.
 - Do not enable `creativeSupply.enableCreativeSupply` in the final pack unless session balance review accepts owner-only free supply; original UX otherwise matches the completed better-with-minecolonies/colonial stack.
 - The builder GUI XML override assumes the current 26.1.2 `layoutbuilderres.xml` window geometry (190x244 paper); if MineColonies upstream changes that layout, re-port the XML before enabling.
 - Suggested key name changes already applied; if the pack ships a `config/colonybuildmode.toml` template, generate from the sections documented in §5.
+
+
+## Codex small fixes — 2026-10-25
+
+Flight interoperability fix: after removing this mod's CREATIVE_FLIGHT modifier, recheck player.mayFly() before clearing flying, forcing descent or granting fall protection. A flight grant remaining from another mod must continue to work. Gradle build passed; an in-game multi-mod flight regression remains unverified.
